@@ -145,6 +145,92 @@
   }
   .section-desc { color: var(--muted); line-height: 1.9; max-width: 640px; }
 
+  /* ── EXPLORE SELECTOR ── */
+  .explore-selector {
+    display: flex; align-items: center; justify-content: center;
+    gap: 24px; margin-top: 48px; flex-wrap: wrap;
+  }
+  .explore-card {
+    flex: 1; min-width: 220px; max-width: 320px;
+    border-radius: 20px; padding: 48px 32px;
+    text-align: center; cursor: pointer;
+    border: 2px solid transparent;
+    position: relative; overflow: hidden;
+    transition: all .35s cubic-bezier(.34,1.56,.64,1);
+  }
+  .explore-card:hover { transform: translateY(-6px) scale(1.02); }
+  .blue-card { background: linear-gradient(135deg, rgba(58,123,213,.18), rgba(58,123,213,.06)); border-color: rgba(58,123,213,.4); }
+  .blue-card:hover { border-color: var(--astro-blue); box-shadow: 0 16px 48px rgba(58,123,213,.3); }
+  .gold-card { background: linear-gradient(135deg, rgba(245,200,66,.15), rgba(245,200,66,.04)); border-color: rgba(245,200,66,.4); }
+  .gold-card:hover { border-color: var(--star-gold); box-shadow: 0 16px 48px rgba(245,200,66,.25); }
+  .ec-glow {
+    position: absolute; width: 120px; height: 120px; border-radius: 50%;
+    top: -30px; left: 50%; transform: translateX(-50%);
+    filter: blur(40px); opacity: .4; pointer-events: none;
+    transition: opacity .3s;
+  }
+  .blue-card .ec-glow { background: var(--astro-blue); }
+  .gold-card .ec-glow { background: var(--star-gold); }
+  .explore-card:hover .ec-glow { opacity: .7; }
+  .ec-icon { font-size: 3rem; margin-bottom: 16px; }
+  .ec-title { font-family: var(--serif); font-size: 1.6rem; font-weight: 900; margin-bottom: 4px; }
+  .blue-card .ec-title { color: var(--astro-blue); }
+  .gold-card .ec-title { color: var(--star-gold); }
+  .ec-sub { font-family: var(--mono); font-size: .75rem; color: var(--muted); letter-spacing: 2px; margin-bottom: 20px; }
+  .ec-hint { font-size: .82rem; color: var(--muted); opacity: .7; transition: opacity .2s; }
+  .explore-card:hover .ec-hint { opacity: 1; }
+  .explore-vs {
+    font-family: var(--mono); font-size: 1.1rem; font-weight: 700;
+    color: var(--muted); flex-shrink: 0;
+  }
+
+  /* ── DETAIL PANEL ── */
+  .detail-panel {
+    margin-top: 32px; border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--border);
+    display: none; opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .4s ease, transform .4s ease;
+  }
+  .detail-panel.open { display: block; }
+  .detail-panel.visible { opacity: 1; transform: translateY(0); }
+  .dp-header {
+    display: flex; align-items: center; gap: 20px;
+    padding: 28px 32px;
+  }
+  .blue-header { background: linear-gradient(135deg, rgba(58,123,213,.25), rgba(58,123,213,.1)); border-bottom: 1px solid rgba(58,123,213,.3); }
+  .gold-header { background: linear-gradient(135deg, rgba(245,200,66,.2), rgba(245,200,66,.06)); border-bottom: 1px solid rgba(245,200,66,.3); }
+  .dp-icon { font-size: 2.2rem; }
+  .dp-title { font-family: var(--serif); font-size: 1.4rem; font-weight: 900; }
+  .blue-header .dp-title { color: var(--astro-blue); }
+  .gold-header .dp-title { color: var(--star-gold); }
+  .dp-subtitle { font-size: .85rem; color: var(--muted); margin-top: 4px; }
+  .dp-close {
+    margin-left: auto; background: transparent; border: 1px solid var(--border);
+    color: var(--muted); width: 36px; height: 36px; border-radius: 50%;
+    cursor: pointer; font-size: .9rem; transition: all .2s; flex-shrink: 0;
+  }
+  .dp-close:hover { border-color: var(--text); color: var(--text); }
+  .dp-body { background: var(--card); }
+  .dp-item {
+    padding: 28px 32px; border-bottom: 1px solid var(--border);
+    transition: background .2s;
+  }
+  .dp-item:last-child { border-bottom: none; }
+  .dp-item:hover { background: rgba(255,255,255,.02); }
+  .dp-item-label {
+    font-family: var(--mono); font-size: .72rem; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .blue-label { color: var(--astro-blue); }
+  .gold-label { color: var(--star-gold); }
+  .dp-item-title { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+  .dp-item-text { font-size: .9rem; color: var(--muted); line-height: 1.85; }
+  .dp-item-text strong { color: var(--text); }
+
+  .blue-card.active-card { border-color: var(--astro-blue); box-shadow: 0 16px 48px rgba(58,123,213,.3); }
+  .gold-card.active-card { border-color: var(--star-gold); box-shadow: 0 16px 48px rgba(245,200,66,.25); }
+
   /* ── COMPARISON TABLE ── */
   .compare-grid {
     display: grid; grid-template-columns: 1fr 1fr;
@@ -426,32 +512,105 @@
   <div class="container">
     <p class="section-label">核心差異</p>
     <h2 class="section-title">兩者的根本區別</h2>
-    <p class="section-desc">天文學和占星術都始於人類對天空的迷戀，但它們對待天空的方式截然不同。</p>
+    <p class="section-desc">天文學和占星術都始於人類對天空的迷戀，但它們對待天空的方式截然不同。點擊下方卡片，深入了解各自的詳細內容。</p>
 
-    <div class="compare-grid">
-      <div class="cg-header blue">🔭 天文學</div>
-      <div class="cg-header gold">♈ 占星術</div>
-
-      <div class="cg-row-label">類型</div>
-      <div class="cg-cell blue"><span class="cg-icon">🔬</span>自然科學，在大學和研究機構中教授</div>
-      <div class="cg-cell gold"><span class="cg-icon">🌙</span>信仰體系，個人傳統與文化的一部分</div>
-
-      <div class="cg-row-label">目標</div>
-      <div class="cg-cell blue"><span class="cg-icon">🌌</span>理解宇宙的物理結構、起源與演化</div>
-      <div class="cg-cell gold"><span class="cg-icon">🧿</span>解讀天體位置如何影響人類性格與生活</div>
-
-      <div class="cg-row-label">方法</div>
-      <div class="cg-cell blue"><span class="cg-icon">📐</span>觀測、實驗、物理學、數學模型</div>
-      <div class="cg-cell gold"><span class="cg-icon">📜</span>象徵性解讀、出生盤、黃道宮位置</div>
-
-      <div class="cg-row-label">預測能力</div>
-      <div class="cg-cell blue"><span class="cg-icon">✅</span>可精確預測日食、流星雨等天象事件</div>
-      <div class="cg-cell gold"><span class="cg-icon">❓</span>預測個人事件，但未通過科學驗證</div>
-
-      <div class="cg-row-label">應用領域</div>
-      <div class="cg-cell blue"><span class="cg-icon">🛰️</span>導航、衛星通信、太空探索、宇宙研究</div>
-      <div class="cg-cell gold"><span class="cg-icon">💭</span>個人指引、自我反思、文化娛樂</div>
+    <!-- 兩大選擇卡片 -->
+    <div class="explore-selector">
+      <div class="explore-card blue-card" id="card-astro" onclick="showPanel('astronomy')">
+        <div class="ec-glow"></div>
+        <div class="ec-icon">🔭</div>
+        <div class="ec-title">天文學</div>
+        <div class="ec-sub">Astronomy</div>
+        <div class="ec-hint">點擊探索 →</div>
+      </div>
+      <div class="explore-vs">VS</div>
+      <div class="explore-card gold-card" id="card-star" onclick="showPanel('astrology')">
+        <div class="ec-glow"></div>
+        <div class="ec-icon">♈</div>
+        <div class="ec-title">占星術</div>
+        <div class="ec-sub">Astrology</div>
+        <div class="ec-hint">點擊探索 →</div>
+      </div>
     </div>
+
+    <!-- 天文學詳細面板 -->
+    <div class="detail-panel" id="panel-astronomy">
+      <div class="dp-header blue-header">
+        <span class="dp-icon">🔭</span>
+        <div>
+          <div class="dp-title">天文學</div>
+          <div class="dp-subtitle">一門研究宇宙的嚴謹自然科學</div>
+        </div>
+        <button class="dp-close" onclick="closePanel()">✕</button>
+      </div>
+      <div class="dp-body">
+        <div class="dp-item">
+          <div class="dp-item-label blue-label">🔬 類型</div>
+          <div class="dp-item-title">自然科學</div>
+          <div class="dp-item-text">天文學是一門在大學和研究機構中正式教授的自然科學。它依靠觀測、測量、物理定律和數學來解釋天體如何運動、相互作用以及演化。自古以來人類仰望夜空，思考天體為何以這樣的方式運行，天文學可說是最古老的自然科學之一。</div>
+        </div>
+        <div class="dp-item">
+          <div class="dp-item-label blue-label">🌌 目標</div>
+          <div class="dp-item-title">理解宇宙如何運作</div>
+          <div class="dp-item-text">天文學關注天體的物理性質、運動和相互作用，以及它們的起源和演化。研究對象包括太陽、月亮、恆星、行星、星系和星雲——也就是宇宙中一切可觀測的事物。</div>
+        </div>
+        <div class="dp-item">
+          <div class="dp-item-label blue-label">📐 方法</div>
+          <div class="dp-item-title">觀測、實驗、數學模型</div>
+          <div class="dp-item-text">天文學分為兩大分支：<strong>觀測天文學家</strong>直接觀測天體並分析收集到的數據；<strong>理論天文學家</strong>則建立並探索那些無法直接觀測到的現象模型。兩者相輔相成，共同推進對宇宙的理解。</div>
+        </div>
+        <div class="dp-item">
+          <div class="dp-item-label blue-label">✅ 預測能力</div>
+          <div class="dp-item-title">精確且可被檢驗</div>
+          <div class="dp-item-text">天文學可以精確預測日食、月食、流星雨等天象事件的發生時間與地點，誤差可以精確到秒。這些預測在受控條件下可被反覆驗證，正是科學方法的核心體現。</div>
+        </div>
+        <div class="dp-item">
+          <div class="dp-item-label blue-label">🛰️ 應用領域</div>
+          <div class="dp-item-title">改變人類生活的實際應用</div>
+          <div class="dp-item-text">天文學在許多現代科技中有直接應用：GPS 導航依賴衛星軌道計算、氣象衛星監測地球氣候、太空探索拓展人類文明的邊界，對宇宙的理解也深刻影響物理學、化學和生命科學的發展。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 占星術詳細面板 -->
+    <div class="detail-panel" id="panel-astrology">
+      <div class="dp-header gold-header">
+        <span class="dp-icon">♈</span>
+        <div>
+          <div class="dp-title">占星術</div>
+          <div class="dp-subtitle">一套解讀天象與人類生活關聯的信仰體系</div>
+        </div>
+        <button class="dp-close" onclick="closePanel()">✕</button>
+      </div>
+      <div class="dp-body">
+        <div class="dp-item">
+          <div class="dp-item-label gold-label">🌙 類型</div>
+          <div class="dp-item-title">信仰體系</div>
+          <div class="dp-item-text">占星術是一種信仰體系，認為天體的位置和運動與人類的性格以及地球上的事件之間存在關聯。它與流行文化緊密相連：即使你不相信占星術，你大概也知道自己的星座，很多人會把它寫進交友資料，有些人甚至在簡歷中提到。</div>
+        </div>
+        <div class="dp-item">
+          <div class="dp-item-label gold-label">🧿 目標</div>
+          <div class="dp-item-title">從天象中尋找個人意義</div>
+          <div class="dp-item-text">占星術關注天體的位置如何影響一個人的生活、性格與關係。人們相信，一個人的星座會影響其氣質以及與他人的互動方式。它主要用於個人指引和自我反思，而非解釋宇宙的物理機制。</div>
+        </div>
+        <div class="dp-item">
+          <div class="dp-item-label gold-label">📜 方法</div>
+          <div class="dp-item-title">出生盤與象徵性解讀</div>
+          <div class="dp-item-text">占星師會根據一個人的出生日期、時間和地點製作出生盤（本命盤）。他們解讀太陽、月亮、行星和黃道宮的位置，以提供有關性格、關係、職業和人生事件的見解。不同的占星師可能對同一張星盤給出不同的解釋。</div>
+        </div>
+        <div class="dp-item">
+          <div class="dp-item-label gold-label">❓ 預測能力</div>
+          <div class="dp-item-title">未通過科學驗證</div>
+          <div class="dp-item-text">沒有科學證據表明占星術能做出可靠、可檢驗的預測。在一項 2008 年的雙盲研究中，參與者無法識別出真正屬於自己的占星本命盤解讀，卻能識別自己的心理人格檔案。研究者觀察到「巴納姆效應」：寬泛的人格描述讓人覺得特別貼合自己。</div>
+        </div>
+        <div class="dp-item">
+          <div class="dp-item-label gold-label">💭 應用領域</div>
+          <div class="dp-item-title">個人指引與文化娛樂</div>
+          <div class="dp-item-text">占星術主要用於個人指引、自我反思，以及作為文化娛樂。把占星術當作認識自我的一種方式是完全可以的，但不建議以它作為做出重大人生決定的可靠依據。靠星座運勢決定未來，幾乎不比拋硬幣更可靠。</div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -622,48 +781,6 @@
 
 <div class="divider"></div>
 
-<!-- CRITICAL THINKING -->
-<section id="think">
-  <div class="container">
-    <p class="section-label">批判性思考</p>
-    <h2 class="section-title">給占星師的 7 個問題</h2>
-    <p class="section-desc">如果你想以稍微更批判的眼光看待占星術，這些問題值得深思。</p>
-
-    <div class="questions-list">
-      <div class="q-item">
-        <div class="q-num">01</div>
-        <div class="q-text">如果每日星座運勢真的有效，那麼全人類的十二分之一真的會在同一天經歷同樣類型的一天嗎？</div>
-      </div>
-      <div class="q-item">
-        <div class="q-num">02</div>
-        <div class="q-text">如果一個人的發展早在出生前就已開始，為什麼行星的影響要從出生那一刻才開始，而不是從受孕時？</div>
-      </div>
-      <div class="q-item">
-        <div class="q-num">03</div>
-        <div class="q-text">如果接生醫生對嬰兒的作用力遠大於遙遠行星，為什麼行星影響反而更受重視？</div>
-      </div>
-      <div class="q-item">
-        <div class="q-num">04</div>
-        <div class="q-text">如果占星師能預見重大趨勢，為什麼他們沒有利用這種能力變得非常富有？</div>
-      </div>
-      <div class="q-item">
-        <div class="q-num">05</div>
-        <div class="q-text">為什麼黃道宮保持不變，而真實星座卻隨著地軸歲差而隨時間偏移？</div>
-      </div>
-      <div class="q-item">
-        <div class="q-num">06</div>
-        <div class="q-text">在天王星和海王星被發現之前，所有星座運勢難道都是不完整的嗎？</div>
-      </div>
-      <div class="q-item">
-        <div class="q-num">07</div>
-        <div class="q-text">如果占星術通過引力或磁力起作用，為什麼只考慮行星，而不考慮其他所有天體？</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
 <!-- POLL -->
 <section id="poll">
   <div class="container">
@@ -784,7 +901,35 @@ const observer = new IntersectionObserver(entries=>{
 },{threshold:.2});
 document.querySelectorAll('.tl-item').forEach(el=>observer.observe(el));
 
-// ── FIELDS TOGGLE ──
+// ── EXPLORE PANELS ──
+function showPanel(type) {
+  const panels = ['panel-astronomy','panel-astrology'];
+  const cards = ['card-astro','card-star'];
+  panels.forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.remove('open','visible');
+  });
+  cards.forEach(id => document.getElementById(id).classList.remove('active-card'));
+
+  const panel = document.getElementById('panel-' + type);
+  const cardId = type === 'astronomy' ? 'card-astro' : 'card-star';
+  panel.classList.add('open');
+  document.getElementById(cardId).classList.add('active-card');
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => { panel.classList.add('visible'); });
+  });
+  setTimeout(() => { panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 50);
+}
+function closePanel() {
+  ['panel-astronomy','panel-astrology'].forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.remove('visible');
+    setTimeout(() => el.classList.remove('open'), 400);
+  });
+  ['card-astro','card-star'].forEach(id => document.getElementById(id).classList.remove('active-card'));
+}
+
+
 function toggleField(card){
   const wasExpanded = card.classList.contains('expanded');
   document.querySelectorAll('.field-card').forEach(c=>c.classList.remove('expanded'));
